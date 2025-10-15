@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Tasks</h2>
+<ul>
+    {% for task in tasks %}
+    <li>
+        <div>
+            <strong>{{ task.title }}</strong> — {{ task.due_time }}
+            {% if task.notified %}
+                <span class="status">✅</span>
+            {% else %}
+                <span class="status">⏳</span>
+            {% endif %}
+        </div>
+        <a href="/delete/{{ task.id }}">❌ Delete</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
